@@ -1,4 +1,4 @@
-# Resume Mo
+# Resume
 
 **A résumé studio that updates as you type.** Edit on the left, watch a print-ready A4 résumé update live on the right — no sign-up, no upload, no build step.
 
