@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Resume — A Résumé Studio That Updates As You Type</title>
-<meta name="description" content="Resume Mo: a free, offline, single-file résumé studio. Six templates, live A4 preview, JSON save/load, print-ready export.">
+<meta name="description" content="Resume: an offline, single-file résumé studio. Six templates, live A4 preview, JSON save/load, print-ready export.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+TC:wght@400;500;700&family=Inter:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -97,12 +97,8 @@ textarea{resize:vertical;min-height:64px}
 .cv.tpl-creative .side2{background:#f2f0ea;border-radius:14px;padding:18px}
 .cv.tpl-exec .topline{border-top:8px solid var(--ac);margin:-48px -52px 20px;padding:28px 52px 0}
 .hint{font-size:12px;color:var(--muted);text-align:center;max-width:640px}
-/* modal */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:50}
-.modal.open{display:flex}
-.modal .box{background:var(--card);color:var(--ink);border-radius:16px;padding:22px;max-width:420px;width:92%}
 @media print{
-  body{background:#fff} header.top,main .panel,.stage>p,.hint,.modal{display:none!important}
+  body{background:#fff} header.top,main .panel,.stage>p,.hint{display:none!important}
   main{display:block;padding:0} .sheet{box-shadow:none;width:100%;max-width:none;transform:none;aspect-ratio:auto}
   .cv{height:auto;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
@@ -115,8 +111,8 @@ textarea{resize:vertical;min-height:64px}
   <span class="tag" id="tagline">A résumé studio that updates as you type.</span>
   <div class="spacer"></div>
   <button class="btn" id="printBtn">⎙ Print / PDF</button>
-  <button class="btn" id="jsonBtn">↓ JSON</button>
-  <button class="btn" id="loadBtn">↑ Load JSON</button>
+  <button class="btn" id="jsonBtn">↓ JSON · Pro</button>
+  <button class="btn" id="loadBtn">↑ Load JSON · Pro</button>
   <input type="file" id="fileIn" accept=".json" hidden>
   <button class="btn" id="sampleBtn">↺ Sample</button>
   <button class="btn acc" id="proBtn">◆ Pro</button>
@@ -160,17 +156,6 @@ textarea{resize:vertical;min-height:64px}
     <p class="hint" id="stageHint">Tip: pick a template, edit on the left, then Print → Save as PDF for a print-ready A4 file.</p>
   </section>
 </main>
-<div class="modal" id="proModal"><div class="box">
-  <h2 id="proTitle" style="margin-top:0">MGL Pro</h2>
-  <p id="proText">Premium templates and the ATS keyword check are MGL Pro features. Enter your Pro key to unlock them on this device.</p>
-  <input type="text" id="proKey" placeholder="Pro key">
-  <p id="proMsg" style="font-size:13px;color:#b7791f"></p>
-  <div style="display:flex;gap:8px;margin-top:12px">
-    <button class="btn primary" id="proUnlock">Unlock</button>
-    <a class="btn" href="https://buymeacoffee.com/whynotartmoney" target="_blank" rel="noopener">Get a Pro key</a>
-    <button class="btn" id="proClose">Close</button>
-  </div>
-</div></div>
 <script>
 /* ---------- state: fictional sample data only, never real user data ---------- */
 const SAMPLE = {
@@ -185,7 +170,7 @@ const SAMPLE = {
 };
 const TPLS = [
   { id: "classic", name: "Classic", zh: "經典", pro: false },
-  { id: "modern", name: "Modern", zh: "現代", pro: false },
+  { id: "modern", name: "Modern", zh: "現代", pro: true },
   { id: "minimal", name: "Minimal", zh: "極簡", pro: false },
   { id: "bold", name: "Bold", zh: "大膽", pro: true },
   { id: "creative", name: "Creative", zh: "創意", pro: true },
@@ -204,12 +189,18 @@ try {
   accent = localStorage.getItem("resume-mo-accent") || ACCENTS[0];
 } catch (e) {}
 const STR = {
-  en: { tag: "A résumé studio that updates as you type.", ed: "Edit your résumé", complete: "Complete", words: "Words", secs: "Sections filled", tpl: "Template", acc: "Accent colour", prof: "Profile", name: "Full name", role: "Job title", phone: "Phone", loc: "Location", sum: "Summary", photo: "Photo (stays on this device)", exp: "Experience", edu: "Education", sk: "Skills", lg: "Languages", priv: "Everything runs in your browser. Nothing is uploaded — your résumé is saved only in this browser's localStorage.", tip: "Tip: pick a template, edit on the left, then Print → Save as PDF for a print-ready A4 file.", addJob: "+ Add job", addSch: "+ Add school", addSk: "+ Add skill", addLg: "+ Add language", pro: "Pro", atsLock: "ATS keyword check is a Pro feature — unlock to see which hiring keywords your résumé already covers.", atsTitle: "ATS keyword check (Pro)" },
-  zh: { tag: "打字即時更新嘅履歷工作室。", ed: "編輯你嘅履歷", complete: "完成度", words: "字數", secs: "已填欄目", tpl: "模板", acc: "主題色", prof: "個人資料", name: "姓名", role: "職位", phone: "電話", loc: "地區", sum: "簡介", photo: "相片（只留喺呢部裝置）", exp: "工作經驗", edu: "學歷", sk: "技能", lg: "語言", priv: "全部喺瀏覽器內運行，唔會上傳——履歷只儲存喺呢個瀏覽器嘅 localStorage。", tip: "提示：揀個模板，左邊改完之後按列印 → 另存為 PDF，就係可列印嘅 A4 檔案。", addJob: "+ 加工作", addSch: "+ 加學歷", addSk: "+ 加技能", addLg: "+ 加語言", pro: "Pro", atsLock: "ATS 關鍵字檢查係 Pro 功能——解鎖後可以睇你嘅履歷已經覆蓋咗幾多招聘關鍵字。", atsTitle: "ATS 關鍵字檢查（Pro）" }
+  en: { tag: "A résumé studio that updates as you type.", ed: "Edit your résumé", complete: "Complete", words: "Words", secs: "Sections filled", tpl: "Template", acc: "Accent colour · Pro", prof: "Profile", name: "Full name", role: "Job title", phone: "Phone", loc: "Location", sum: "Summary", photo: "Photo · Pro (stays on this device)", exp: "Experience", edu: "Education", sk: "Skills", lg: "Languages", priv: "Everything runs in your browser. Nothing is uploaded — your résumé is saved only in this browser's localStorage.", tip: "Tip: pick a template, edit on the left, then Print → Save as PDF for a print-ready A4 file.", addJob: "+ Add job", addSch: "+ Add school", addSk: "+ Add skill", addLg: "+ Add language", pro: "Pro", atsLock: "ATS keyword check is a Pro feature — unlock to see which hiring keywords your résumé already covers.", atsTitle: "ATS keyword check (Pro)" },
+  zh: { tag: "打字即時更新嘅履歷工作室。", ed: "編輯你嘅履歷", complete: "完成度", words: "字數", secs: "已填欄目", tpl: "模板", acc: "主題色 · Pro", prof: "個人資料", name: "姓名", role: "職位", phone: "電話", loc: "地區", sum: "簡介", photo: "相片 · Pro（只留喺呢部裝置）", exp: "工作經驗", edu: "學歷", sk: "技能", lg: "語言", priv: "全部喺瀏覽器內運行，唔會上傳——履歷只儲存喺呢個瀏覽器嘅 localStorage。", tip: "提示：揀個模板，左邊改完之後按列印 → 另存為 PDF，就係可列印嘅 A4 檔案。", addJob: "+ 加工作", addSch: "+ 加學歷", addSk: "+ 加技能", addLg: "+ 加語言", pro: "Pro", atsLock: "ATS 關鍵字檢查係 Pro 功能——解鎖後可以睇你嘅履歷已經覆蓋咗幾多招聘關鍵字。", atsTitle: "ATS 關鍵字檢查（Pro）" }
 };
 const T = k => (STR[lang] || STR.en)[k];
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const isPro = () => { try { return localStorage.getItem("openx-pro-ok") === "1"; } catch (e) { return false; } };
+const isPro = () => !!(window.MGLPro && MGLPro.isPro());
+let pendingTpl = null;
+function enforceTpl() {
+  const t = TPLS.find(x => x.id === tpl);
+  if (t && t.pro && !isPro()) { pendingTpl = tpl; tpl = "classic"; }
+  else if (pendingTpl && isPro()) { tpl = pendingTpl; pendingTpl = null; }
+}
 const $ = id => document.getElementById(id);
 function save() { try { localStorage.setItem("resume-mo", JSON.stringify(S)); localStorage.setItem("resume-mo-lang", lang); localStorage.setItem("resume-mo-theme", theme); localStorage.setItem("resume-mo-tpl", tpl); localStorage.setItem("resume-mo-accent", accent); } catch (e) {} }
 function dots(l) { return "●".repeat(l) + "○".repeat(5 - l); }
@@ -217,7 +208,8 @@ function listHTML(title, items) { return items.length ? "<h3>" + title + "</h3>"
 /* ---------- preview renderer: one function, six layouts via CSS classes ---------- */
 function renderCV() {
   const p = S.profile, cv = $("cv");
-  cv.className = "cv tpl-" + tpl;
+  const etpl = (TPLS.find(x => x.id === tpl) || {}).pro && !isPro() ? "classic" : tpl;
+  cv.className = "cv tpl-" + etpl;
   cv.style.setProperty("--ac", accent);
   const meta = [p.email, p.phone, p.loc, p.web].filter(Boolean).join(" · ");
   const exp = S.exp.map(j => "<div class=\"job\"><div><b>" + esc(j.role) + "</b> · " + esc(j.org) + "<p>" + esc(j.desc) + "</p></div><span class=\"when\">" + esc(j.when) + "</span></div>").join("");
@@ -232,14 +224,14 @@ function renderCV() {
   const headModern = "<div class=\"headmain\">" + nameRole + "</div>";
   const body = (p.summary ? "<h3>Summary</h3><p>" + esc(p.summary) + "</p>" : "") + (exp ? "<h3>Experience</h3>" + exp : "") + (edu ? "<h3>Education</h3>" + edu : "");
   const side = (skills ? "<h3>Skills</h3>" + skills : "") + (langs ? "<h3>Languages</h3>" + langs : "");
-  if (tpl === "modern") {
+  if (etpl === "modern") {
     const contact = [p.email, p.phone, p.loc, p.web].filter(Boolean).map(c => "<div>" + esc(c) + "</div>").join("");
     const sideModern = avatar + (contact ? "<div class=\"contact\">" + contact + "</div>" : "") + side;
     cv.innerHTML = "<div class=\"side\">" + sideModern + "</div><div class=\"main\">" + headModern + body + "</div>";
   }
-  else if (tpl === "bold") cv.innerHTML = "<div class=\"hero\">" + head + "</div>" + body + side;
-  else if (tpl === "creative") cv.innerHTML = "<div><div>" + head + "</div>" + body + "</div><div class=\"side2\">" + side + "</div>";
-  else if (tpl === "exec") cv.innerHTML = "<div class=\"topline\">" + head + "</div>" + body + side;
+  else if (etpl === "bold") cv.innerHTML = "<div class=\"hero\">" + head + "</div>" + body + side;
+  else if (etpl === "creative") cv.innerHTML = "<div><div>" + head + "</div>" + body + "</div><div class=\"side2\">" + side + "</div>";
+  else if (etpl === "exec") cv.innerHTML = "<div class=\"topline\">" + head + "</div>" + body + side;
   else cv.innerHTML = head + body + side;
   /* stats */
   const text = [p.name, p.role, p.summary].concat(S.exp.map(j => j.role + " " + j.desc), S.edu.map(e => e.school), S.skills.map(s => s.n)).join(" ");
@@ -300,11 +292,11 @@ function renderEditor() {
   TPLS.forEach(t => {
     const b = document.createElement("button"); b.className = "tpl" + (tpl === t.id ? " on" : "");
     b.innerHTML = "<b>" + (lang === "zh" ? t.zh : t.name) + (t.pro ? " <span class=\"lock\">◆</span>" : "") + "</b><span>" + (t.pro && !isPro() ? "Pro" : t.id) + "</span>";
-    b.onclick = () => { if (t.pro && !isPro()) { $("proModal").classList.add("open"); return; } tpl = t.id; save(); renderEditor(); renderCV(); };
+    b.onclick = () => { if (t.pro && !isPro()) { MGLPro.open(); return; } tpl = t.id; pendingTpl = null; save(); renderEditor(); renderCV(); };
     tg.append(b);
   });
   const ag = $("accGrid"); ag.innerHTML = "";
-  ACCENTS.forEach(c => { const s = document.createElement("button"); s.className = "swatch" + (accent === c ? " on" : ""); s.style.background = c; s.setAttribute("aria-label", c); s.onclick = () => { accent = c; save(); renderEditor(); renderCV(); }; ag.append(s); });
+  ACCENTS.forEach(c => { const s = document.createElement("button"); s.className = "swatch" + (accent === c ? " on" : ""); s.style.background = c; s.setAttribute("aria-label", c); s.onclick = () => MGLPro.needPro(() => { accent = c; save(); renderEditor(); renderCV(); }); ag.append(s); });
   renderCV();
 }
 function applyLang() {
@@ -323,7 +315,9 @@ function applyLang() {
 [["fName", "name"], ["fRole", "role"], ["fEmail", "email"], ["fPhone", "phone"], ["fLoc", "loc"], ["fWeb", "web"], ["fSum", "summary"]].forEach(([id, key]) => {
   $(id).oninput = e => { S.profile[key] = e.target.value; save(); renderCV(); };
 });
+$("fPhoto").addEventListener("click", e => { if (!isPro()) { e.preventDefault(); MGLPro.open(); } });
 $("fPhoto").onchange = e => {
+  if (!isPro()) { e.target.value = ""; MGLPro.open(); return; }
   const f = e.target.files[0]; if (!f) return;
   const store = dataUrl => { S.profile.photo = dataUrl; save(); renderCV(); renderPhotoPrev(); };
   const process = img => {
@@ -346,24 +340,140 @@ $("addSk").onclick = () => { S.skills.push({ n: "", l: 3 }); save(); renderEdito
 $("addLang").onclick = () => { S.langs.push({ n: "", l: "" }); save(); renderEditor(); };
 $("sampleBtn").onclick = () => { S = JSON.parse(JSON.stringify(SAMPLE)); save(); renderEditor(); };
 $("printBtn").onclick = () => window.print();
-$("jsonBtn").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: "application/json" })); a.download = "resume-mo.json"; a.click(); };
-$("loadBtn").onclick = () => $("fileIn").click();
-$("fileIn").onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const j = JSON.parse(r.result); if (j.profile) { S = j; save(); renderEditor(); } } catch (err) {} }; r.readAsText(f); };
+$("jsonBtn").onclick = () => MGLPro.needPro(() => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: "application/json" })); a.download = "resume-mo.json"; a.click(); });
+$("loadBtn").onclick = () => MGLPro.needPro(() => $("fileIn").click());
+$("fileIn").onchange = e => { if (!isPro()) { e.target.value = ""; MGLPro.open(); return; } const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const j = JSON.parse(r.result); if (j.profile) { S = j; save(); renderEditor(); } } catch (err) {} }; r.readAsText(f); };
 $("themeBtn").onclick = () => { theme = theme === "silver" ? "black" : theme === "black" ? "white" : "silver"; document.body.dataset.theme = theme; save(); };
 $("langBtn").onclick = () => { lang = lang === "en" ? "zh" : "en"; save(); applyLang(); renderEditor(); };
-$("proBtn").onclick = () => $("proModal").classList.add("open");
-$("proClose").onclick = () => $("proModal").classList.remove("open");
-$("proUnlock").onclick = async () => {
-  const key = $("proKey").value.trim(); if (!key) return; $("proMsg").textContent = "Checking…";
-  try {
-    const r = await fetch("https://openx-mo.vercel.app/api/pro/validate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key }) });
-    const j = await r.json();
-    if (j.valid) { try { localStorage.setItem("openx-pro-ok", "1"); localStorage.setItem("openx-pro", key); } catch (e) {} $("proModal").classList.remove("open"); renderEditor(); }
-    else $("proMsg").textContent = "That key did not validate.";
-  } catch (e) { $("proMsg").textContent = "Could not reach the validation service — check your connection and try again."; }
-};
+$("proBtn").onclick = () => MGLPro.open();
 document.body.dataset.theme = theme;
 applyLang(); renderEditor();
+document.addEventListener("DOMContentLoaded", () => {
+  MGLPro.setFeatures(
+    ["Modern, Bold, Creative & Executive templates", "Photo upload", "Accent colours", "JSON export & import", "ATS keyword check"],
+    ["現代、大膽、創意、主管模板", "相片上傳", "主題色", "JSON 匯出與匯入", "ATS 關鍵字檢查"]);
+  MGLPro.onChange(() => { enforceTpl(); renderEditor(); });
+  MGLPro.init();
+  enforceTpl(); renderEditor();
+});
+</script>
+<!-- ===== MGL Pro (standard module, paste before </body>) ===== -->
+<style>
+#mglProOverlay{position:fixed;inset:0;background:rgba(20,22,26,.55);display:none;align-items:center;justify-content:center;z-index:9999;padding:18px}
+#mglProOverlay.open{display:flex}
+#mglProCard{background:var(--panel,#fff);color:var(--ink,#1c1e22);border:1px solid var(--line,#d8dbe0);border-radius:16px;max-width:420px;width:100%;padding:26px 24px;box-shadow:0 24px 60px rgba(0,0,0,.25);font-family:inherit;position:relative}
+#mglProCard h2{margin:0 0 6px;font-size:22px}
+#mglProCard .mgl-sub{margin:0 0 14px;opacity:.75;font-size:14px;line-height:1.5}
+#mglProCard ul{margin:0 0 16px;padding-left:18px;font-size:14px;line-height:1.65}
+#mglProCard .mgl-prices{display:flex;gap:8px;margin:0 0 14px}
+#mglProCard .mgl-price{flex:1;border:1px solid var(--line,#d8dbe0);border-radius:10px;padding:10px 6px;text-align:center;font-size:13px}
+#mglProCard .mgl-price b{display:block;font-size:16px}
+#mglProCard .mgl-buy{display:block;width:100%;padding:12px;border:0;border-radius:10px;background:var(--ink,#1c1e22);color:var(--panel,#fff);font-size:15px;cursor:pointer;text-align:center;text-decoration:none;box-sizing:border-box}
+#mglProCard .mgl-keyrow{display:flex;gap:8px;margin-top:14px}
+#mglProCard input{flex:1;padding:10px;border:1px solid var(--line,#d8dbe0);border-radius:10px;font-size:14px;background:transparent;color:inherit;min-width:0}
+#mglProCard .mgl-unlock{padding:10px 16px;border:1px solid var(--line,#d8dbe0);border-radius:10px;background:transparent;color:inherit;cursor:pointer;font-size:14px}
+#mglProCard .mgl-msg{min-height:18px;font-size:13px;margin-top:8px;opacity:.8}
+#mglProCard .mgl-close{position:absolute;top:10px;right:14px;border:0;background:none;font-size:20px;cursor:pointer;color:inherit;opacity:.6}
+</style>
+<div id="mglProOverlay" role="dialog" aria-modal="true">
+  <div id="mglProCard">
+    <button class="mgl-close" id="mglProClose" aria-label="Close">×</button>
+    <h2>MGL Pro</h2>
+    <p class="mgl-sub" id="mglProSub"></p>
+    <ul id="mglProFeatures"></ul>
+    <div class="mgl-prices">
+      <div class="mgl-price"><b>US$9.99</b><span data-mgl="perMonth"></span></div>
+      <div class="mgl-price"><b>US$88</b><span data-mgl="perYear"></span></div>
+      <div class="mgl-price"><b>US$166</b><span data-mgl="lifetime"></span></div>
+    </div>
+    <a class="mgl-buy" id="mglProBuy" href="https://openx-mo.vercel.app/pricing.html" target="_blank" rel="noopener"></a>
+    <div class="mgl-keyrow">
+      <input id="mglProKey" type="text" autocomplete="off" spellcheck="false">
+      <button class="mgl-unlock" id="mglProUnlock"></button>
+    </div>
+    <div class="mgl-msg" id="mglProMsg"></div>
+  </div>
+</div>
+<script>
+window.MGLPro = (function () {
+  var VALIDATE = 'https://openx-mo.vercel.app/api/pro/validate';
+  var KEY = 'mgl-pro-key', TS = 'mgl-pro-validated-at';
+  var pro = false, listeners = [], features = { en: [], zh: [] };
+  var T = {
+    en: { sub: 'One key unlocks Pro in every Mountain Grey Lab tool. Enter the same key in each tool to unlock it there.',
+      perMonth: '/ month', perYear: '/ year', lifetime: 'lifetime', buy: 'Get MGL Pro',
+      keyPh: 'Paste your Pro key', unlock: 'Unlock', checking: 'Checking…',
+      ok: 'Unlocked. Thank you!', bad: 'That key did not validate. Check it and try again.',
+      offline: 'Could not reach the validation server. Try again when online.' },
+    zh: { sub: '一條 key 解鎖所有 Mountain Grey Lab 工具嘅 Pro。喺每個工具輸入同一條 key 即可解鎖。',
+      perMonth: '/ 月', perYear: '/ 年', lifetime: '終身', buy: '購買 MGL Pro',
+      keyPh: '貼上你嘅 Pro key', unlock: '解鎖', checking: '驗證中…',
+      ok: '已解鎖，多謝支持！', bad: '呢條 key 驗證唔到，檢查後再試。',
+      offline: '連唔到驗證伺服器，上線後再試。' }
+  };
+  function lang() {
+    try { var l = localStorage.getItem('openx-lang'); if (l === 'zh' || l === 'en') return l; } catch (e) {}
+    return (document.documentElement.lang || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+  }
+  function storedKey() {
+    try { return localStorage.getItem(KEY) || localStorage.getItem('openx-pro') || ''; } catch (e) { return ''; }
+  }
+  function setPro(v) {
+    if (pro !== v) { pro = v; listeners.forEach(function (f) { try { f(pro); } catch (e) {} }); }
+  }
+  function validate(key) {
+    return fetch(VALIDATE, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key: key }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { return !!(d && d.valid); });
+  }
+  function saveKey(k) {
+    try { localStorage.setItem(KEY, k); localStorage.setItem(TS, String(Date.now())); } catch (e) {}
+  }
+  function init() {
+    var k = storedKey(); if (!k) return;
+    var ts = 0; try { ts = +localStorage.getItem(TS) || 0; } catch (e) {}
+    if (Date.now() - ts < 24 * 3600 * 1000) { setPro(true); return; }
+    validate(k).then(function (ok) {
+      if (ok) { saveKey(k); setPro(true); }
+      else { try { localStorage.removeItem(KEY); localStorage.removeItem(TS); } catch (e) {} setPro(false); }
+    }).catch(function () { setPro(true); }); // offline grace for an existing key
+  }
+  function render() {
+    var t = T[lang()];
+    document.getElementById('mglProSub').textContent = t.sub;
+    document.querySelectorAll('[data-mgl]').forEach(function (el) { el.textContent = t[el.getAttribute('data-mgl')]; });
+    document.getElementById('mglProBuy').textContent = t.buy;
+    document.getElementById('mglProKey').placeholder = t.keyPh;
+    document.getElementById('mglProUnlock').textContent = t.unlock;
+    var ul = document.getElementById('mglProFeatures'); ul.innerHTML = '';
+    (features[lang()] || []).forEach(function (f) {
+      var li = document.createElement('li'); li.textContent = f; ul.appendChild(li);
+    });
+  }
+  function open() { render(); document.getElementById('mglProOverlay').classList.add('open'); }
+  function close() { document.getElementById('mglProOverlay').classList.remove('open'); }
+  document.getElementById('mglProClose').addEventListener('click', close);
+  document.getElementById('mglProOverlay').addEventListener('click', function (e) { if (e.target === this) close(); });
+  document.getElementById('mglProUnlock').addEventListener('click', function () {
+    var t = T[lang()], msg = document.getElementById('mglProMsg');
+    var k = document.getElementById('mglProKey').value.trim();
+    if (!k) return;
+    msg.textContent = t.checking;
+    validate(k).then(function (ok) {
+      if (ok) { saveKey(k); setPro(true); msg.textContent = t.ok; setTimeout(close, 700); }
+      else msg.textContent = t.bad;
+    }).catch(function () { msg.textContent = t.offline; });
+  });
+  return {
+    init: init,
+    isPro: function () { return pro; },
+    onChange: function (f) { listeners.push(f); },
+    setFeatures: function (en, zh) { features = { en: en || [], zh: zh || en || [] }; },
+    open: open,
+    needPro: function (fn) { if (pro) { if (fn) fn(); return true; } open(); return false; }
+  };
+})();
 </script>
 </body>
 </html>

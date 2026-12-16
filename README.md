@@ -25,7 +25,7 @@ Open `index.html` in any browser and start typing. The sample résumé is fictio
 
 ## MGL Pro
 
-Premium templates and the ATS keyword check are unlocked with a shared MGL Pro key (the same key unlocks Pro across all Mo tools). Click **◆ Pro** in the header and enter your key — it is validated against the Mountain Grey Lab service and stored only on your device.
+Premium templates and the ATS keyword check are unlocked with a shared MGL Pro key (the same key unlocks Pro across all Mountain Grey Lab tools). Click **◆ Pro** in the header and enter your key — it is validated against the Mountain Grey Lab service and stored only on your device.
 
 ## Screenshot
 
