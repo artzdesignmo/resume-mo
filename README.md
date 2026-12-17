@@ -1,16 +1,16 @@
 # Resume
 
-**A résumé studio that updates as you type.** Edit on the left, watch a print-ready A4 résumé update live on the right — no sign-up, no upload, no build step.
+**A free, offline résumé template layout tool.** Type in your own content on the left, watch a print-ready A4 résumé update live on the right — no sign-up, no upload, no build step. This is template layout only: there is no AI writing and no job-matching service, and your data stays on your device.
 
 Open `index.html` in any browser and start typing. The sample résumé is fictional demo data (Maya Lin, Product Designer) — replace it with your own.
 
 ## What it does
 
 - **Live A4 preview** — every keystroke re-renders the résumé instantly
-- **6 templates** — Classic, Modern, Minimal (free) + Bold, Creative, Executive (MGL Pro). The three free templates are professionally art-directed: editorial serif Classic, sidebar Modern, airy Minimal.
+- **6 templates, all free** — Classic, Modern, Minimal, Bold, Creative and Executive. They are professionally art-directed: editorial serif Classic, sidebar Modern, airy Minimal, and more.
 - **8 accent colours**, avatar photo upload — auto-cropped to a square, downscaled on-device and saved with your résumé (never uploaded), placed per template (top of the sidebar in Modern, header in the rest), skill dots, language levels
 - **Add / reorder / remove** experience, education, skills and languages — up/down buttons included
-- **Completeness + word count** live stats; **ATS keyword check** (Pro) shows which hiring keywords your résumé already covers
+- **Completeness + word count** live stats; **ATS keyword check** shows which common keywords the text you typed already covers (a local word match in your browser)
 - **Print / Save as PDF** — print CSS shows only the A4 sheet, ready for A4 paper
 - **JSON save / load** — back up a résumé, or move it to another browser
 - **EN / 繁中 UI**, white / silver / black themes (Mountain Grey Lab spec, saved in localStorage)
@@ -23,9 +23,9 @@ Open `index.html` in any browser and start typing. The sample résumé is fictio
 3. Edit the profile, experience, education, skills and languages on the left.
 4. Click **Print / PDF** → Save as PDF for a print-ready A4 file, or **↓ JSON** to back up your data.
 
-## MGL Pro
+## Free for everyone
 
-Premium templates and the ATS keyword check are unlocked with a shared MGL Pro key (the same key unlocks Pro across all Mountain Grey Lab tools). Click **◆ Pro** in the header and enter your key — it is validated against the Mountain Grey Lab service and stored only on your device.
+Resume is fully free and is **not** part of MGL Pro — every template and feature above works with no key, no account and no payment. It is an offline template layout tool: you write your own content, lay it out in a template, and export it yourself. There is no AI writing, no job matching, and nothing is uploaded; your résumé is saved only in your browser's localStorage.
 
 ## Screenshot
 
@@ -37,7 +37,7 @@ Live demo (after GitHub Pages is enabled): https://artzdesignmo.github.io/resume
 
 ## Support
 
-These open-source Mo projects are built in the open and free to use.
+These open-source Mountain Grey Lab projects are built in the open and free to use.
 If one of them saved you time or made you smile, you can support the next build:
 
 **[Buy Me a Coffee — @whynotartmoney](https://buymeacoffee.com/whynotartmoney)**
